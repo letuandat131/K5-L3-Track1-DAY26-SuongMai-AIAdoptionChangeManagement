@@ -3,15 +3,19 @@
 ## 1. Khóa phạm vi và triệu chứng
 
 - **Công cụ AI:** **Sương Mai (Option B — Inbox Cuối Ngày Co-Creation)**: trợ lý AI gom ghi chú rời rạc, tin nhắn tự gửi và ảnh chụp màn hình trong ngày vào hàng đợi `20:00`, trích xuất đầu việc & hạn chót để người dùng duyệt trước khi đặt lịch nhắc.
-- **Nhóm người dùng:** Sinh viên và người đi làm trẻ thường xuyên chụp ảnh màn hình hoặc nhắn tự nhắc vội trong ngày nhưng thiếu thói quen rà lại ghi chú.
+- **Nhóm người dùng:** Sinh viên và người đi làm trẻ thường xuyên chụp ảnh màn hình hoặc nhắn tự nhắc vội trong ngày nhưng thiếu thói quen rà lại ghi chú (tách biệt với Cố vấn phê duyệt pilot và người rà bảo mật).
 - **Ba workflow trong phạm vi (`W1–W3`):**
-  - **`W1` · Lưu nhanh & gom Inbox `20:00`:** *Bắt đầu:* người dùng lưu ghi chú hoặc chụp ảnh màn hình trong ngày → *Đầu ra:* thẻ nháp đầu việc + hạn chót xuất hiện trong Inbox `20:00` (ảnh không phải việc được tách vào mục `Nhiễu đã lọc`).
-  - **`W2` · Rà soát & bấm Duyệt đặt lịch nhắc:** *Bắt đầu:* người dùng mở Inbox lúc `20:00` → *Đầu ra:* đầu việc được bổ sung giờ/hạn hoặc đánh dấu *"Không phải việc"* và bấm **Duyệt** để tạo lịch nhắc chính thức.
-  - **`W3` · Xử lý việc gấp trước `20:00` & báo trích sai:** *Bắt đầu:* người dùng lưu ghi chú có hạn trước `20:00` hoặc phát hiện bản nháp sai giờ → *Đầu ra:* cảnh báo sớm trước giờ hẹn / thao tác gắn cờ báo lỗi để cập nhật bộ kiểm thử.
+
+| Mã & tên | Điểm bắt đầu | Đầu vào & quyền lấy | Các bước chính hiện tại (`AS-IS`) | Đầu ra & điểm kết thúc | Ngoài phạm vi |
+|---|---|---|---|---|---|
+| **`W1` · Lưu nhanh & gom Inbox `20:00`** | Người dùng lưu ghi chú chữ hoặc chụp ảnh màn hình trong ngày. | Ghi chú/ảnh do chính người dùng chọn chia sẻ vào app (chưa cấp quyền đọc hộp thư Zalo/Email trực tiếp). | Hệ thống gom đầu vào trong ngày; AI đọc trích tên việc + hạn và tách ảnh slide/không phải việc sang tab `Nhiễu đã lọc`. | Thẻ nháp xuất hiện trong Inbox lúc `20:00` (hoặc ở tab nhiễu); xong khi hàng đợi `20:00` sẵn sàng. | Ảnh mờ không đọc được chữ, ảnh chứa giấy tờ tùy thân/tài chính nhạy cảm (bị loại/chặn trước OCR). |
+| **`W2` · Rà soát & bấm Duyệt đặt lịch nhắc** | Người dùng mở thông báo Inbox lúc `20:00`. | Danh sách thẻ nháp của `W1` kèm giờ gợi ý (nếu có). | Người dùng đọc danh sách, gõ bổ sung giờ cho mục thiếu hạn, mở tab `Nhiễu` kiểm tra đối chiếu khi nghi sót, rồi bấm **Duyệt**. | Lịch nhắc được kích hoạt sau khi người dùng bấm Duyệt (hoặc đánh dấu *"Không phải việc"*). | Tự động đặt nhắc không qua xác nhận (`Option C`) không nằm trong phạm vi thiết kế. |
+| **`W3` · Xử lý việc gấp trước `20:00` & báo trích sai** | Người dùng lưu ghi chú có hạn trước `20:00` hoặc phát hiện bản nháp sai giờ. | Ghi chú mới lưu trong ngày và phản hồi lỗi từ người dùng. | Hiện tại chưa có nhắc sớm trước `20:00` và chưa có luồng gom lỗi trích sai về đội phát triển. | Đạt mục tiêu khi ca hạn trong ngày được nhắc trước giờ hẹn và lỗi trích sai được ghi nhận ẩn danh cho QA. | Các đầu việc dài hạn nhiều tuần không có ngày giờ cụ thể trong tuần hiện tại. |
+
 - **Triệu chứng quan sát được:**
   - *Ai & bước nào:* Người dùng thử nghiệm nguyên mẫu tại bước **rà Inbox (`W2`)** và **xử lý việc gấp trước `20:00` (`W3`)**.
   - *Dấu hiệu quan sát được:* Người thử **khựng 3–4 giây** khi phải tự gõ tay giờ cho các mục thiếu hạn, đồng thời phải **mở tab phụ đối chiếu lại ảnh gốc** để chắc AI không lọc nhầm hoặc trích sai; với việc có hạn trước `20:00`, thông báo cuối ngày không kịp nhắc.
-  - *Đơn vị 1 ca:* `1 đầu việc / ảnh chụp được người dùng lưu trong ngày` (tính từ lúc lưu đến khi bấm Duyệt hoặc gắn cờ bỏ qua).
+  - *Đơn vị 1 ca & quy tắc tính:* `1 đầu việc / ảnh chụp được người dùng lưu trong ngày` (tính từ lúc lưu đến khi bấm Duyệt, Bỏ qua hoặc Xóa). **Quy tắc đưa vào / loại ra:** hai ảnh chụp trùng lặp cho cùng một việc trong vòng 10 phút chỉ tính `1` ca; ảnh người dùng tự xóa ngay trong ngày (chụp nhầm màn hình) không tính vào mẫu số độ chính xác; ca ngoại lệ ảnh mờ gắn cờ `Cần kiểm tay` được theo dõi riêng để không bị che khuất trong số trung bình.
 
 ---
 
@@ -49,10 +53,14 @@
 | `W2` · Duyệt & đặt nhắc | Mở Inbox `20:00`, phải gõ tay giờ cho mục thiếu hạn (khựng 3–4s), tự mở tab phụ đối chiếu ảnh. | Hiện ảnh thu nhỏ + trích đoạn gốc ngay trên thẻ; chọn 1 chạm qua 3 chip giờ nhanh rồi bấm **Duyệt** để ghi lịch. | **AI:** gợi ý giờ & trích đoạn (`Delegated`). **Người:** kiểm nhanh và quyết định bấm Duyệt. |
 | `W3` · Việc gấp & báo lỗi | Chưa nhắc trước `20:00`; nếu AI sai chưa có luồng gom lỗi về team. | Nếu hạn rơi trong ngày (`< 4h` tới hạn hoặc trước `20:00`), đẩy nhắc sớm dạng cảnh báo nhẹ; nút *"Sửa hạn / Không phải việc"* ghi log lỗi về QA. | **AI:** phát hiện mốc giờ trong ngày & ghi log ẩn danh. **Người:** xác nhận việc gấp và gắn cờ khi AI sai. |
 
-### Quy tắc bàn giao và đường lui khi AI sai
-- **Khi giao & giao gì:** Giao lúc `20:00` hằng ngày (hoặc ngay khi phát hiện hạn trong ngày ở `W3`); gói bàn giao gồm: *tên đầu việc nháp + hạn đề xuất + ảnh thu nhỏ/trích đoạn gốc + 3 chip giờ nhanh*.
-- **Người nhận & hạn phản hồi:** Người dùng cuối nhận trên màn Inbox và xác nhận trong phiên rà buổi tối (không tự bật chuông báo nếu người dùng chưa bấm Duyệt).
-- **Khi AI sai hoặc không đủ căn cứ:** Ảnh mờ/thiếu chữ được gắn nhãn **`Cần kiểm tay`** (không tự đoán giờ); người dùng bấm *"Không phải việc / Sửa hạn"* hoặc chuyển thẳng về đặt báo thức/lịch thủ công; log lỗi ẩn danh chuyển về `Mai` rà soát hằng tuần (thứ Sáu).
+### Kiểm soát tại ba thời điểm, bàn giao và đường lui
+| Thời điểm kiểm soát | Cơ chế kiểm soát & điều kiện chặn | Người phụ trách & dấu hiệu theo dõi |
+|---|---|---|
+| **Trước khi AI xử lý** | Chỉ quét ảnh/note trong thư mục người dùng đã cấp quyền; tự động che vùng SĐT/mã nhạy cảm trước khi gọi OCR; từ chối/gắn nhãn ảnh mờ không đủ độ nét. | `Đạt` (quy trình quyền & che PII) · Theo dõi: `100%` ca mẫu qua bước che PII trước pilot. |
+| **Khi có đầu ra AI (`W2, W3`)** | Tách rạch ròi **tạo nháp** (AI gợi ý + chip giờ + trích đoạn ảnh gốc) với **phê duyệt** (người dùng bấm Duyệt mới kích hoạt lịch); nếu thiếu căn cứ giờ/ngày thì giữ trống và gắn nhãn `Cần kiểm tay`, không tự đoán. | `Người dùng cuối` duyệt tại phiên `20:00` (hoặc khi có cảnh báo `< 4h`); không có trường hợp AI tự chốt lịch không qua người. |
+| **Sau khi dùng đầu ra (`W3` QA)** | Nút 1 chạm *"Không phải việc / Sửa hạn"* ghi log ẩn danh về bảng lỗi tuần; rà mẫu ngẫu nhiên 20 ca/tuần. Nếu cùng loại lỗi lặp quá ngưỡng `M5 ≥ 10%`, tắt lọc ẩn tự động và quay về danh sách thô/nhắc thủ công. | `Mai` (đóng lỗi thứ Sáu hằng tuần, cập nhật bộ kiểm thử & prompt v2/v3). |
+
+- **Tóm tắt bàn giao:** Chuyển giao lúc `20:00` (hoặc ngay khi phát hiện hạn `< 4h`); gói chuyển gồm *tên việc nháp + hạn gợi ý + ảnh thu nhỏ/trích đoạn gốc + 3 chip giờ*; hạn xác nhận trong buổi tối cùng ngày; quá hạn không có phản hồi thì giữ ở trạng thái chờ sang ngày hôm sau chứ **không tự bật nhắc sai**.
 
 ---
 
@@ -65,6 +73,8 @@
 | **`M3` · Tỷ lệ trích đúng đầu việc & hạn** | **Sản phẩm:** Đo chất lượng đầu ra thô của mô hình AI trước khi người sửa (`A2`). | `(Số thẻ người dùng bấm Duyệt giữ nguyên nội dung & hạn ÷ Tổng thẻ AI trích xuất) × 100` (`%`) | `Chưa đo` *(đo trước trên `100` ảnh ẩn danh ở tuần 1 trước khi mở pilot)* | Target `≥ 85%`; Ngưỡng xấu `< 70%` | Bảng đối chiếu nhãn mẫu 100 ảnh + log sửa tay hằng tuần (tách riêng đầu ra thô vs sau duyệt) | **Owner:** `Mai`. **Nếu xấu:** Tạm khóa tự trích trên ảnh mờ, chuyển sang gắn cờ `Cần kiểm tay` và tinh chỉnh prompt trích ngày/giờ. |
 | **`M4` · Tỷ lệ việc gấp trước `20:00` được nhắc kịp** | **Workflow:** Đo hiệu quả lấp lỗ hổng `W3` cho ca có hạn trong ngày. | `(Số ca hạn trước 20:00 có cảnh báo sớm đúng hạn ÷ Tổng ca hạn trước 20:00 được lưu) × 100` (`%`) | `0%` *(trong AS-IS chưa có luồng nhắc trước 20:00)* | Target `≥ 90%`; Ngưỡng xấu `< 75%` hoặc phát sinh phản hồi trễ việc | Log sự kiện `W3` kết hợp khảo sát ngắn cuối tuần trên nhóm pilot | **Owner:** `Đạt` & `Mai`. **Nếu xấu:** Chuyển mọi ghi chú chứa từ khóa *"hôm nay / gấp / giờ cụ thể"* sang chế độ nhắc ngay lập tức thay vì đợi `20:00`. |
 | **`M5` · Tỷ lệ lọc nhầm hoặc sai nghiêm trọng** | **Sản phẩm:** Chặn rủi ro AI lọc nhầm việc thật thành nhiễu hoặc tự tạo lịch sai (`A2`). | `(Số ca người dùng báo lọc nhầm việc thật + ca đặt sai lịch ÷ Tổng ca xử lý) × 100` (`%`) | `Chưa đo` *(đo trong tuần 1 trên `100` ca mẫu + log báo lỗi pilot)* | Target `< 5%` lọc nhầm và `0` ca tự đặt sai không qua duyệt; Ngưỡng dừng `≥ 10%` | Nút báo lỗi *"Không phải việc / Sửa hạn"* + kiểm mẫu 20 ca/tuần | **Owner:** `Mai`. **Nếu xấu:** Tắt bộ lọc ẩn tự động (đưa toàn bộ ảnh ra danh sách chờ duyệt) để tránh bỏ sót việc thật. |
+
+- **Quy tắc so sánh trước–sau:** Mọi kỳ đo giữ nguyên định nghĩa `1 ca` và quy tắc loại trừ (Mục 1); tách riêng chất lượng **đầu ra AI thô** (`M3`, trước khi người sửa) khỏi **kết quả sau người duyệt** (`M1, M2`); nhóm ca ngoại lệ ảnh mờ (`Cần kiểm tay`) đếm tách riêng để không làm lệch số trung bình.
 
 ---
 
